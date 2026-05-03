@@ -1,0 +1,25 @@
+<input id="input" />
+<button onclick="add()">TO DO</button>
+<ul id="list"></ul>
+
+<script>
+  var input = document.getElementById("input");
+  var list = document.getElementById("list");
+
+  function add() {
+    var element = document.createElement("li");
+    var task = input.value;
+    element.innerHTML =
+      task +
+      " <button onclick = 'change(event)'>DONE</button><button onclick='del(event)'>DELETE</button>";
+    list.append(element);
+  }
+
+  function del(event) {
+    event.target.parentElement.remove();
+  }
+
+  function change(event) {
+    event.target.style.backgroundColor = "green";
+  }
+</script>
